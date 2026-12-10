@@ -1,73 +1,48 @@
 <p align="center">
-  <img src="./assets/hero-banner.jpg" alt="Stratton Oakmont — AI Stock Research Terminal for India & US" width="100%" />
+  <img src="./assets/hero-banner.jpg" alt="Stratton Oakmont AI stock research terminal" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/pulse-header.svg" alt="Stratton Oakmont Live Stats" width="100%" />
+  <img src="./assets/pulse-header.svg" alt="Stratton Oakmont codebase metrics" width="100%" />
 </p>
 
-# Stratton Oakmont — AI Stock Research Terminal & Quant Desk
+# Stratton Oakmont
 
-**Live Site:** **[https://strattonoakmont.site](https://strattonoakmont.site)** · **Live Browser Demo:** **[https://strattonoakmont.site/demo](https://strattonoakmont.site/demo)** · **Public Sealed Record:** **[https://strattonoakmont.site/record](https://strattonoakmont.site/record)**
+Live site: [strattonoakmont.site](https://strattonoakmont.site) | Browser demo: [strattonoakmont.site/demo](https://strattonoakmont.site/demo) | Public calls: [strattonoakmont.site/record](https://strattonoakmont.site/record)
 
----
+I built this because I wanted Jordan Belfort's tape-reading intensity and Gordon Gekko's obsession with market asymmetry, wired into an engineering stack that refuses to lie to itself. No back-dated calls, no curve-fit backtests masquerading as live alpha, and no hiding behind vague LLM commentary.
 
-## The Goal (Jordan Belfort + Gordon Gekko, Rebuilt with Proof)
-
-The name **Stratton Oakmont** (and handle **[@jordon-gekko](https://github.com/jordon-gekko)**) comes from the raw market obsession of **Jordan Belfort + Gordon Gekko** — hunting for asymmetric setups, reading tape, and sizing with conviction — **turned completely inside out**.
-
-Instead of hype, back-dated screenshots, or black-box AI stock tips, everything here is built around **adversarial proof**:
-1. **Seal first, reveal later:** Every day's research calls and paper-trader decisions are locked with a **SHA-256 cryptographic fingerprint** before the outcome is known, then revealed publicly **30 days later** at **[strattonoakmont.site/record](https://strattonoakmont.site/record)**.
-2. **Point-in-time (`as_of`) truth:** Every price bar, SEC filing, NSE/BSE result, mutual fund factsheet, and news event is timestamped with when it actually became public — so neither the quant engine nor the AI debate can ever cheat by peeking into the future.
-3. **Red-teamed theses & hard vetoes:** Every bullish or bearish thesis has to survive an automated bear/bull debate, country-risk governors, fragility guards, and calibration checks (`Brier` score tracking).
-
----
-
-## Terminal Tour (GIF)
+Every day, the desk ingests raw exchange data, scores stocks and Indian mutual funds strictly as of what was public at that timestamp (`as_of`), runs an adversarial bull/bear debate that tries to invalidate each thesis, and hashes the resulting calls with SHA-256 before the market outcome. Thirty days later, those seals open at [strattonoakmont.site/record](https://strattonoakmont.site/record) so anyone can check the receipts.
 
 <p align="center">
-  <img src="./assets/terminal-tour.gif" alt="Stratton Oakmont Terminal Tour" width="100%" />
+  <img src="./assets/terminal-tour.gif" alt="Stratton Oakmont terminal tour" width="100%" />
 </p>
 
----
+## Screens inside the terminal
 
-## Screenshots
-
-| Today & Session Playbook | Stock Workspace (One View per Ticker) |
+| Today & Session Playbook | Stock Workspace |
 | :---: | :---: |
-| <img src="./assets/home.webp" alt="Today & Session Playbook" width="100%" /> | <img src="./assets/stock.webp" alt="Stock Workspace" width="100%" /> |
-| **Markets, Heatmaps & Signals** | **Portfolio, Net Worth & MF Look-Through** |
-| <img src="./assets/markets.webp" alt="Markets & Signals" width="100%" /> | <img src="./assets/portfolio.webp" alt="Portfolio & Fund Look-Through" width="100%" /> |
+| <img src="./assets/home.webp" alt="Today and Session Playbook" width="100%" /> | <img src="./assets/stock.webp" alt="Stock Workspace" width="100%" /> |
+| **Markets & Signals** | **Portfolio & Fund Look-Through** |
+| <img src="./assets/markets.webp" alt="Markets and Signals" width="100%" /> | <img src="./assets/portfolio.webp" alt="Portfolio and Fund Look-Through" width="100%" /> |
 
----
+## 825,164 lines of code, built from scratch
 
-## Engineering Scale: 825,164 Lines of Code
+Getting India (NSE/BSE) and US data into one clean, point-in-time schema took way more code than I originally expected. When NSE changes a corporate filing format or an AMC tweaks its factsheet PDF layout, something breaks at 2am and you write another parser test.
 
-Built from the ground up as a real, production multi-node research desk (not a wrapper around a chat prompt):
-
-| Component | Files | Lines of Code | Highlights |
+| Layer | Files | Lines | What lives there |
 | :--- | ---: | ---: | :--- |
-| **Quant & Ingestion Engine (`Python`)** | 1,546 | **316,995** | NSE/BSE bhavcopy, live WebSocket ticks, SEC EDGAR 10-K/10-Q/Form 4/13F, FRED macro, AMFI/MF factsheet PDF parser, factor rankings, VCP/PEAD/Quality setups, episodic memory |
-| **Engine Test Suite (`Python`)** | 837 | **162,151** | Anti-lookahead & PIT checks, migration idempotency, paper-trader invariants, parser tests |
-| **Web Terminal (`React + TypeScript`)** | 1,080 | **153,185** | Fast command-code navigation (`TDY`, `MKT`, `STK`, `CRED`), custom canvas charts, prerendered SEO pages, standalone `/demo` |
-| **Edge API (`Node + TypeScript`)** | 769 | **113,852** | Express v2 API, WebAuthn/PIN lock, SSE live updates, encrypted credit-report parser, public showcase endpoints |
-| **Database Schema (`PostgreSQL`)** | 65 | **46,474** | Partitioned price/tick tables (`38M+` live ticks), strict `stratton_ro` / `stratton_app` / `showcase_reader` role isolation |
-| **Design System (`CSS`)** | 140 | **32,507** | Custom obsidian dark-mode tokens (`tokens.css`), enforced legibility & contrast tests |
-| **Total** | **4,437** | **825,164** | **Solo-engineered end to end** |
+| Quant & Ingestion Engine (Python) | 1,546 | 316,995 | NSE/BSE bhavcopy, INDstocks WebSocket ticks, SEC EDGAR (10-K, 10-Q, Form 4, 13F), FRED macro, AMFI/factsheet PDF parsing, VCP/PEAD/Quality setups, episodic memory |
+| Engine Tests (Python) | 837 | 162,151 | Anti-lookahead checks, migration idempotency, paper-trader invariants, parser tests |
+| Web Terminal (React + TypeScript) | 1,080 | 153,185 | Keyboard command codes (`TDY`, `MKT`, `STK`, `CRED`), custom Canvas charts, prerendered public pages, offline `/demo` |
+| Edge API (Node + TypeScript) | 769 | 113,852 | Express v2 API, passkey and PIN unlock, SSE live updates, encrypted credit-report intake, public showcase & seal endpoints |
+| Database Schema (PostgreSQL) | 65 | 46,474 | Partitioned tick and daily tables (38M+ live ticks), 947+ numbered migrations, isolated `stratton_ro`, `stratton_app`, and `showcase_reader` roles |
+| Design System (CSS) | 140 | 32,507 | Tokenized dark-mode palette with automated contrast and legibility checks |
 
----
+## Links
 
-## Public Links & Sitemap
-- **[Home](https://strattonoakmont.site/)** — Overview of the quant research desk
-- **[Product](https://strattonoakmont.site/product)** — AI Stock Research Terminal for India & US Markets
-- **[Interactive Demo](https://strattonoakmont.site/demo)** — Try the live terminal in your browser with zero login
-- **[Sealed Record](https://strattonoakmont.site/record)** — Daily SHA-256 sealed calls (30-day reveal lag)
-- **[How It Works](https://strattonoakmont.site/how)** — Full pipeline from raw exchange feeds to sealed calls
-- **[FAQ](https://strattonoakmont.site/faq)** — How seals, calibration, and data sourcing work
-- **[Contact](https://strattonoakmont.site/contact)** · **[Feedback](https://strattonoakmont.site/feedback)** · **[Show Interest](https://strattonoakmont.site/interest)** · **[Legal](https://strattonoakmont.site/legal)**
-- **Machine-readable:** [`llms.txt`](https://strattonoakmont.site/llms.txt) · [`sitemap.xml`](https://strattonoakmont.site/sitemap.xml)
+You can read the [product overview](https://strattonoakmont.site/product), walk through [how the pipeline works](https://strattonoakmont.site/how), check the [FAQ on SHA-256 seals](https://strattonoakmont.site/faq), inspect [`llms.txt`](https://strattonoakmont.site/llms.txt) or [`sitemap.xml`](https://strattonoakmont.site/sitemap.xml), or reach out via [contact](https://strattonoakmont.site/contact), [feedback](https://strattonoakmont.site/feedback), and [interest](https://strattonoakmont.site/interest) ([legal terms](https://strattonoakmont.site/legal)).
 
-> *This repository tracks public documentation and live site status ([`SITE_INDEX.md`](./SITE_INDEX.md)), synced automatically on every deploy via GitHub Actions.*
+This repo holds public docs and live route status ([`SITE_INDEX.md`](./SITE_INDEX.md)), synced automatically via GitHub Actions.
 
-## Disclaimer
-Stratton Oakmont is a personal quantitative research project. Nothing here or on `strattonoakmont.site` is investment advice, a recommendation, or a brokerage service. Not affiliated with the firm depicted in *The Wolf of Wall Street*.
+*Research tooling only; not investment advice, not a broker, and not affiliated with the firm in The Wolf of Wall Street.*
