@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 120" width="880" height="120">
+  <style>
+    .bg { fill: #0b0f14; stroke: #1f2a38; stroke-width: 1; }
+    .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e2e8f0; letter-spacing: -0.5px; }
+    .sub { font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b9bb4; }
+    .stat { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #22c55e; }
+    .line { fill: none; stroke: #22c55e; stroke-width: 2; stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 3.5s ease-in-out infinite alternate; }
+    .dot { fill: #22c55e; animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; r: 4; } 50% { opacity: 0.35; r: 6; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="878" height="118" rx="12"/>
+  <circle class="dot" cx="30" cy="36" r="4"/>
+  <text class="title" x="46" y="42">Ashwin · jordon-gekko</text>
+  <text class="sub" x="30" y="68">Building strattonoakmont.site — AI &amp; Quant Research Desk (India NSE/BSE + US)</text>
+  <text class="stat" x="30" y="96">825,164 LOC · 4,437 files · SHA-256 sealed calls · 30-day public reveal</text>
+  <path class="line" d="M 610 88 L 645 78 L 675 82 L 710 60 L 745 64 L 785 40 L 820 44 L 852 24"/>
+</svg>
