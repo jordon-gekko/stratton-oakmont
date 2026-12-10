@@ -1,0 +1,65 @@
+name: Sync Public Site Index
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch sitemap and llms.txt from strattonoakmont.site
+        run: |
+          python3 - << 'PY'
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "StrattonOakmont-Sync/1.0"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.read().decode("utf-8")
+
+          sitemap_xml = fetch("https://strattonoakmont.site/sitemap.xml")
+          llms_txt = fetch("https://strattonoakmont.site/llms.txt")
+
+          root = ET.fromstring(sitemap_xml)
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          rows = []
+          for u in root.findall("s:url", ns):
+              loc = u.findtext("s:loc", "", ns)
+              lastmod = u.findtext("s:lastmod", "", ns)
+              rows.append(f"| {loc} | {lastmod} |")
+
+          out = [
+              "# Public Site Index (strattonoakmont.site)",
+              "",
+              f"_Last synced: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}_",
+              "",
+              "| URL | Last Modified |",
+              "| :--- | :--- |",
+              *rows,
+              "",
+              "## llms.txt",
+              "```text",
+              llms_txt.strip(),
+              "```",
+              "",
+          ]
+          with open("SITE_INDEX.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(out))
+          PY
+      - name: Commit changes if updated
+        run: |
+          git config user.name "Ashwin"
+          git config user.email "jb@strattonoakmont.site"
+          git add SITE_INDEX.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync strattonoakmont.site index"
+            git push
+          fi
