@@ -1,18 +1,18 @@
 # Public Site Index (strattonoakmont.site)
 
-_Last synced: 2026-12-10 07:29 UTC_
+_Last synced: 2026-12-11 07:24 UTC_
 
 | URL | Last Modified |
 | :--- | :--- |
-| https://strattonoakmont.site/ | 2026-12-09 |
+| https://strattonoakmont.site/ | 2026-12-10 |
 | https://strattonoakmont.site/how | 2026-12-06 |
-| https://strattonoakmont.site/record | 2026-12-09 |
-| https://strattonoakmont.site/product | 2026-12-09 |
-| https://strattonoakmont.site/faq | 2026-12-09 |
-| https://strattonoakmont.site/legal | 2026-12-06 |
-| https://strattonoakmont.site/contact | 2026-12-09 |
-| https://strattonoakmont.site/interest | 2026-12-09 |
-| https://strattonoakmont.site/feedback | 2026-12-09 |
+| https://strattonoakmont.site/record | 2026-12-10 |
+| https://strattonoakmont.site/product | 2026-12-10 |
+| https://strattonoakmont.site/faq | 2026-12-10 |
+| https://strattonoakmont.site/legal | 2026-12-10 |
+| https://strattonoakmont.site/contact | 2026-12-10 |
+| https://strattonoakmont.site/interest | 2026-12-10 |
+| https://strattonoakmont.site/feedback | 2026-12-10 |
 
 ## llms.txt
 ```text
